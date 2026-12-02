@@ -1,0 +1,27 @@
+name: Permission Security Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  audit-permissions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for 777 or world-writable files in repository
+        run: |
+          echo "Scanning repository workspace for risky permissions..."
+          BAD_777=$(find . -path ./.git -prune -o -type f -perm 0777 -print)
+          BAD_WW=$(find . -path ./.git -prune -o -type f -perm -0002 -print)
+          if [ -n "$BAD_777" ] || [ -n "$BAD_WW" ]; then
+            echo "Risky file permissions detected:"
+            echo "$BAD_777"
+            echo "$BAD_WW"
+            exit 1
+          fi
+          echo "All repository files pass 777 and world-writable checks."

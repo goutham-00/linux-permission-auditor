@@ -1,0 +1,6 @@
+{
+  "name": "Linux Permission Auditor",
+  "description": "Interactive Linux filesystem permission security auditor, bash script workbench, and chmod remediation console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
